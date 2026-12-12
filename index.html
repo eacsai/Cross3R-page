@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cross3R: Seeing Across Skies and Streets (NeurIPS 2026)</title>
+  <meta name="description" content="Cross3R is a feed-forward model that takes a satellite tile together with UAV and ground photos and, in a single forward pass, recovers a cross-view 3D point cloud, the 6-DoF poses of every camera and the on-tile position and yaw of each perspective camera.">
+  <meta name="keywords" content="Cross3R, cross-view, 3D reconstruction, satellite, UAV, drone, ground view, camera pose, cross-view localization, feed-forward">
+  <meta name="author" content="Qiwei Wang, Zhongyao Tuo, Xianghui Ze, Yujiao Shi">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cross3R: Seeing Across Skies and Streets">
+  <meta property="og:description" content="Cross3R is a feed-forward model that takes a satellite tile together with UAV and ground photos and, in a single forward pass, recovers a cross-view 3D point cloud, the 6-DoF poses of every camera and the on-tile position and yaw of each perspective camera.">
+  <meta property="og:url" content="https://eacsai.github.io/Cross3R-page/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Cross3R: Seeing Across Skies and Streets">
+  <meta name="twitter:description" content="Cross3R is a feed-forward model that takes a satellite tile together with UAV and ground photos and, in a single forward pass, recovers a cross-view 3D point cloud, the 6-DoF poses of every camera and the on-tile position and yaw of each perspective camera.">
+
+  <meta name="citation_title" content="Seeing Across Skies and Streets: Feedforward 3D Reconstruction from Satellite, Drone, and Ground Images">
+  <meta name="citation_author" content="Wang, Qiwei">
+  <meta name="citation_author" content="Tuo, Zhongyao">
+  <meta name="citation_author" content="Ze, Xianghui">
+  <meta name="citation_author" content="Shi, Yujiao">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Advances in Neural Information Processing Systems (NeurIPS)">
+  <meta name="citation_arxiv_id" content="2605.07978">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2605.07978">
+  <meta name="theme-color" content="#2563eb">
+
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/demo.css">
+
+  <!-- three.js for the interactive viewers, pinned; compare.js falls back to the copy in static/vendor -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script defer src="static/js/index.js"></script>
+  <script type="module" src="static/js/compare.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Seeing Across Skies and Streets: Feedforward 3D Reconstruction from Satellite, Drone, and Ground Images",
+    "alternativeHeadline": "Cross3R",
+    "description": "Cross3R is a feed-forward model that takes a satellite tile together with UAV and ground photos and, in a single forward pass, recovers a cross-view 3D point cloud, the 6-DoF poses of every camera and the on-tile position and yaw of each perspective camera.",
+    "author": [
+      {"@type": "Person", "name": "Qiwei Wang", "affiliation": {"@type": "Organization", "name": "ShanghaiTech University"}},
+      {"@type": "Person", "name": "Zhongyao Tuo", "affiliation": {"@type": "Organization", "name": "ShanghaiTech University"}},
+      {"@type": "Person", "name": "Xianghui Ze", "affiliation": {"@type": "Organization", "name": "Nanjing University of Science and Technology"}},
+      {"@type": "Person", "name": "Yujiao Shi", "affiliation": {"@type": "Organization", "name": "ShanghaiTech University"}}
+    ],
+    "datePublished": "2026",
+    "publisher": {"@type": "Organization", "name": "NeurIPS 2026"},
+    "url": "https://eacsai.github.io/Cross3R-page/",
+    "sameAs": ["https://arxiv.org/abs/2605.07978", "https://github.com/eacsai/Cross3R"],
+    "keywords": ["Cross3R", "cross-view 3D reconstruction", "satellite", "UAV", "ground view", "camera pose estimation"]
+  }
+  </script>
+</head>
+<body>
+
+  <button class="scroll-to-top" type="button" title="Scroll to top" aria-label="Scroll to top">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <main id="main-content">
+
+  <!-- Title, authors, links -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <p class="publication-acronym">Cross3R</p>
+            <h1 class="title is-1 publication-title">Seeing Across Skies and Streets: Feedforward 3D Reconstruction from Satellite, Drone, and Ground Images</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Qiwei Wang<sup>1,*</sup>,</span>
+              <span class="author-block">Zhongyao Tuo<sup>1,*</sup>,</span>
+              <span class="author-block">Xianghui Ze<sup>2</sup>,</span>
+              <span class="author-block">Yujiao Shi<sup>1,&dagger;</sup></span>
+            </div>
+            <div class="is-size-6 publication-affiliations">
+              <span class="author-block"><sup>1</sup>ShanghaiTech University</span>
+              <span class="author-block"><sup>2</sup>Nanjing University of Science and Technology</span>
+            </div>
+            <div class="publication-venue">NeurIPS 2026</div>
+            <div class="eql-cntrb"><small><sup>*</sup>Equal contribution &nbsp;&nbsp; <sup>&dagger;</sup>Corresponding author</small></div>
+
+            <div class="publication-links">
+          <span class="link-block">
+            <a href="https://arxiv.org/pdf/2605.07978" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5v14.5H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2.5V7h4.5M9 12h6.5M9 15.5h6.5M9 19h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span>Paper</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a href="https://arxiv.org/abs/2605.07978" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H3zM21 5.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <span>arXiv</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a href="https://github.com/eacsai/Cross3R" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5 3 12l5.5 5.5M15.5 6.5 21 12l-5.5 5.5M13.5 4.5l-3 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Code</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a href="https://drive.google.com/drive/folders/1QapOXhgCCqWLeAYRIFuG4LuPj6MggIxz" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark" id="weights-link">
+              <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4 17.5v2.5h16v-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Weights</span>
+            </a>
+          </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser video -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <div class="video-slot">
+          <video id="teaser-video" data-slot="teaser" autoplay muted loop playsinline controls preload="metadata">
+            <source src="static/videos/teaser.mp4" type="video/mp4">
+          </video>
+          <div class="video-missing">The teaser video will appear here.</div>
+        </div>
+        <h2 class="subtitle has-text-centered teaser-caption">
+          Cross3R ingests a satellite tile along with one or two perspective views (UAV, ground, or both) and jointly recovers a cross-view 3D point cloud, all camera poses, and the on-tile localization of each perspective camera.
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section class="section hero is-light" id="abstract">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Cross-view localization classically asks: where does this ground image lie on the satellite tile? Existing methods are typically limited to 3-DoF estimates&mdash;an (<i>x</i>,&nbsp;<i>y</i>) position and a yaw angle&mdash;because nadir satellite imagery provides no direct cues for roll, pitch, or altitude, forcing a reliance on planar-motion and zero-tilt assumptions. These assumptions break on real terrain with slopes, ramps, and tilted camera mounts. To overcome this, we introduce a single UAV image as an intermediate viewpoint: it reveals the 3D structure invisible from nadir, supplies the cues for roll, pitch, and altitude that the satellite alone cannot provide, and needs only spatial overlap with the ground camera&mdash;no known relative pose is required.
+            </p>
+            <p>
+              Building on this insight, we propose <b>Cross3R</b>, a flexible feed-forward model that ingests a satellite tile together with a UAV image, a ground image, or both, and, in a single forward pass, recovers a cross-view 3D point cloud, the 6-DoF poses of every input camera, and the on-tile (<i>x</i>,&nbsp;<i>y</i>) position and yaw of each perspective camera. For training and evaluation, we also construct <b>CrossGeo</b>, a 278K-image tri-view dataset spanning 85 scenes across every continent except Antarctica. On CrossGeo, Cross3R consistently outperforms feed-forward 3D baselines in point-cloud reconstruction, 6-DoF camera-pose estimation, and cross-view localization. On KITTI, it outperforms dedicated cross-view methods trained on KITTI on most metrics, despite having no KITTI training itself.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section class="section" id="method">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Method</h2>
+      <figure class="method-figure">
+        <picture>
+          <source srcset="static/images/framework.webp" type="image/webp">
+          <img src="static/images/framework.png" width="2368" height="996" loading="lazy" decoding="async"
+               alt="Overview of Cross3R: satellite, UAV and ground images are encoded, processed by alternating attention and decoded by task-specific heads into point maps and camera poses.">
+        </picture>
+        <figcaption>
+          Overview of Cross3R. Satellite, UAV, and ground images are encoded and processed through an Alternating Attention module. Task-specific heads then predict: an orthographic representation (a per-tile scale <i>&rho;</i> and per-pixel depth <i>z</i>) for the satellite view, local 3D point maps (<i>x</i>,&nbsp;<i>y</i>,&nbsp;<i>z</i>) for the UAV and ground views, and unified camera poses (<i>R</i>,&nbsp;<i>T</i>) for all views.
+        </figcaption>
+      </figure>
+      <div class="columns method-facts">
+        <div class="column">
+          <h3 class="title is-6">Inputs</h3>
+          <p>Unposed images of one place: a satellite tile together with ground and/or UAV photos.</p>
+        </div>
+        <div class="column">
+          <h3 class="title is-6">Outputs</h3>
+          <p>Per-pixel 3D point maps and the 6-DoF pose of every camera in one frame, plus the position and heading of each ground or UAV camera on the satellite tile.</p>
+        </div>
+        <div class="column">
+          <h3 class="title is-6">Metric scale</h3>
+          <p>Give the satellite tile's metres per pixel and the reconstruction and camera positions come out in metres.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive results -->
+  <section class="section hero is-light" id="interactive">
+    <div class="container demo-container">
+      <h2 class="title is-3 has-text-centered">Interactive 3D Results</h2>
+      <p class="demo-intro has-text-centered">
+        Pick a scene. Drag to orbit, scroll or pinch to zoom, right-drag or two-finger drag to pan.
+        <span class="legend">
+          <span class="legend-item"><span class="swatch swatch-satellite"></span>Satellite</span>
+          <span class="legend-item"><span class="swatch swatch-ground"></span>Ground</span>
+          <span class="legend-item"><span class="swatch swatch-uav"></span>UAV</span>
+        </span>
+      </p>
+
+      <div id="scene-picker" class="scene-picker" role="group" aria-label="Scenes"></div>
+      <div id="demo-message" class="demo-message" hidden></div>
+
+      <h3 class="title is-4 demo-subtitle">Explore the Cross3R reconstruction</h3>
+      <div class="explore">
+        <div class="explore-inputs" id="explore-inputs" aria-label="Input images"></div>
+        <div class="viewer explore-viewer" id="explore-viewer" data-state="idle">
+          <div class="viewer-toolbar">
+            <label class="tb-item">Point size <input type="range" class="tb-size" min="-2" max="2" step="0.1" value="0" aria-label="Point size"></label>
+            <label class="tb-item"><input type="checkbox" class="tb-cams" checked> Cameras</label>
+            <button type="button" class="tb-reset">Reset view</button>
+          </div>
+          <div class="viewer-stage explore-stage">
+            <div class="viewer-overlay" hidden>
+              <div class="progress"><span class="progress-bar"></span></div>
+              <p class="overlay-text">Loading&hellip;</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="title is-4 demo-subtitle">Compare with other methods</h3>
+      <div class="viewer compare-viewer" id="compare-viewer" data-state="idle">
+        <div class="viewer-toolbar">
+          <label class="tb-item">Point size <input type="range" class="tb-size" min="-2" max="2" step="0.1" value="0" aria-label="Point size"></label>
+          <label class="tb-item"><input type="checkbox" class="tb-cams" checked> Cameras</label>
+          <button type="button" class="tb-reset">Reset view</button>
+          <span class="tb-hint">All panels share one camera.</span>
+        </div>
+        <div class="viewer-stage compare-stage">
+          <div class="compare-grid"></div>
+          <div class="viewer-overlay" hidden>
+            <div class="progress"><span class="progress-bar"></span></div>
+            <p class="overlay-text">Loading&hellip;</p>
+          </div>
+        </div>
+      </div>
+      <p class="compare-note">
+        All methods receive the same input images. Each method's point cloud is aligned to the ground truth with one similarity transform (scale, rotation and translation), and the four methods are filtered in the same way: sky removal on the ground and UAV views, removal of points on depth edges, a crop around the satellite footprint (twice as wide for the points of the street view, so a street view that a method places far off stays visible), statistical outlier removal and removal of small floating clusters. The baselines additionally use their own default confidence filter, with one floor: each image keeps at least 30% of its points left after sky and depth-edge removal, adding its most confident ones where the filter keeps fewer, so a view that the filter would drop entirely (most often the street view) still counts in the alignment. Points that land outside the crop or are removed as floating points are not shown. The ground truth is only cropped and thinned. The page shows up to 600,000 points per cloud, picked at random. Samples are taken from CrossGeo test scenes.
+      </p>
+      <noscript><p class="demo-message">The interactive viewer needs JavaScript.</p></noscript>
+    </div>
+  </section>
+
+  <!-- Comparison video -->
+  <section class="section" id="comparison-video">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Comparison Video</h2>
+      <div class="video-slot">
+        <video id="compare-video" data-slot="compare" muted loop playsinline controls preload="metadata">
+          <source src="static/videos/compare.mp4" type="video/mp4">
+        </video>
+        <div class="video-missing">The comparison video will appear here.</div>
+      </div>
+      <p class="has-text-centered video-caption">Cross3R (Ours), &pi;&sup3; (Pi3), VGGT, AerialMegaDepth and the ground truth, orbiting together.</p>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section hero is-light" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" type="button" title="Copy BibTeX to clipboard">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@inproceedings{wang2026cross3r,
+  title={Seeing Across Skies and Streets: Feedforward 3D Reconstruction from Satellite, Drone, and Ground Images},
+  author={Wang, Qiwei and Tuo, Zhongyao and Ze, Xianghui and Shi, Yujiao},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2026}
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- Acknowledgements -->
+  <section class="section" id="acknowledgements">
+    <div class="container is-max-desktop content">
+      <h2 class="title">Acknowledgements</h2>
+      <p>
+        We thank the authors of <a href="https://github.com/yyfz/Pi3" target="_blank" rel="noopener">&pi;&sup3;</a>,
+        <a href="https://github.com/facebookresearch/vggt" target="_blank" rel="noopener">VGGT</a>,
+        <a href="https://github.com/kvuong2711/aerial-megadepth" target="_blank" rel="noopener">AerialMegaDepth</a>,
+        <a href="https://github.com/facebookresearch/dinov2" target="_blank" rel="noopener">DINOv2</a> and
+        <a href="https://github.com/naver/croco" target="_blank" rel="noopener">CroCo</a> for releasing their code and models.
+        The interactive viewer is built with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>.
+      </p>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license noopener" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

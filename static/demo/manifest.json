@@ -1,0 +1,70 @@
+{
+ "samples": [
+  {
+   "sid": "c07_0149",
+   "title": "Paris",
+   "region": "France",
+   "dir": "c07_0149/",
+   "inputs": {
+    "satellite": "thumb_satellite.jpg",
+    "ground": "thumb_ground.jpg",
+    "uav": "thumb_uav.jpg"
+   }
+  },
+  {
+   "sid": "c12_0493",
+   "title": "Dublin",
+   "region": "Ireland",
+   "dir": "c12_0493/",
+   "inputs": {
+    "satellite": "thumb_satellite.jpg",
+    "ground": "thumb_ground.jpg",
+    "uav": "thumb_uav.jpg"
+   }
+  },
+  {
+   "sid": "c10_0335",
+   "title": "Washington, D.C.",
+   "region": "USA",
+   "dir": "c10_0335/",
+   "inputs": {
+    "satellite": "thumb_satellite.jpg",
+    "ground": "thumb_ground.jpg",
+    "uav": "thumb_uav.jpg"
+   }
+  },
+  {
+   "sid": "c11_0446",
+   "title": "Victoria",
+   "region": "Canada",
+   "dir": "c11_0446/",
+   "inputs": {
+    "satellite": "thumb_satellite.jpg",
+    "ground": "thumb_ground.jpg",
+    "uav": "thumb_uav.jpg"
+   }
+  },
+  {
+   "sid": "c06_0117",
+   "title": "Rome",
+   "region": "Italy",
+   "dir": "c06_0117/",
+   "inputs": {
+    "satellite": "thumb_satellite.jpg",
+    "ground": "thumb_ground.jpg",
+    "uav": "thumb_uav.jpg"
+   }
+  },
+  {
+   "sid": "c02_0032",
+   "title": "Florence",
+   "region": "Italy",
+   "dir": "c02_0032/",
+   "inputs": {
+    "satellite": "thumb_satellite.jpg",
+    "ground": "thumb_ground.jpg",
+    "uav": "thumb_uav.jpg"
+   }
+  }
+ ]
+}
