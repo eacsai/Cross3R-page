@@ -127,15 +127,19 @@
     </div>
   </section>
 
-  <!-- Teaser video -->
+  <!-- Intro video (narrated trailer): plays with sound only on a click, no autoplay -->
   <section class="hero teaser">
     <div class="container is-max-desktop">
       <div class="hero-body">
         <div class="video-slot">
-          <video id="teaser-video" data-slot="teaser" autoplay muted loop playsinline controls preload="metadata">
-            <source src="static/videos/teaser.mp4" type="video/mp4">
+          <video id="teaser-video" data-slot="teaser" data-click-to-play controls playsinline preload="metadata" poster="static/images/trailer_poster.jpg">
+            <source src="static/videos/trailer.mp4" type="video/mp4">
           </video>
-          <div class="video-missing">The teaser video will appear here.</div>
+          <button type="button" class="video-play" aria-label="Play the video with sound" aria-controls="teaser-video">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+            <svg class="icon-replay" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1 4v6h6M3.51 15a9 9 0 1 0 2.13-9.36L1 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="video-missing">The intro video will appear here.</div>
         </div>
         <h2 class="subtitle has-text-centered teaser-caption">
           Cross3R ingests a satellite tile along with one or two perspective views (UAV, ground, or both) and jointly recovers a cross-view 3D point cloud, all camera poses, and the on-tile localization of each perspective camera.
@@ -295,6 +299,7 @@
         <a href="https://github.com/facebookresearch/dinov2" target="_blank" rel="noopener">DINOv2</a> and
         <a href="https://github.com/naver/croco" target="_blank" rel="noopener">CroCo</a> for releasing their code and models.
         The interactive viewer is built with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>.
+        The narration of the intro video was generated with Qwen3-TTS (Apache-2.0): <a href="https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign" target="_blank" rel="noopener">Qwen3-TTS-12Hz-1.7B-VoiceDesign</a> for the designed voice and two of the lines, <a href="https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base" target="_blank" rel="noopener">Qwen3-TTS-12Hz-1.7B-Base</a> for the voice-cloned lines.
       </p>
     </div>
   </section>

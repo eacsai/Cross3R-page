@@ -27,6 +27,51 @@
 }
 .video-slot.is-missing video { visibility: hidden; }
 .video-slot.is-missing .video-missing { display: flex; }
+
+/* Click-to-play video (the narrated intro video): a large round play button in the middle of the
+   picture, shown once index.js has wired it (has-play-button). It hides while the video plays,
+   shows a replay arrow at the end (is-ended), and leaves the native control bar free. */
+.video-slot .video-play {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: clamp(56px, 11vw, 92px);
+  height: clamp(56px, 11vw, 92px);
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  background: rgba(15, 17, 21, 0.55);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: var(--shadow-xl);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: var(--transition);
+}
+.video-slot.has-play-button .video-play { display: flex; }
+.video-slot.has-play-button.is-playing .video-play { display: none; }
+.video-slot.is-missing .video-play { display: none; }
+.video-slot .video-play:hover {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+.video-slot .video-play:focus-visible { outline: 3px solid #93c5fd; outline-offset: 4px; }
+.video-slot .video-play svg { width: 44%; height: 44%; }
+.video-slot .video-play .icon-play { margin-left: 8%; }
+.video-slot .video-play .icon-replay { display: none; }
+.video-slot.is-ended .video-play .icon-play { display: none; }
+.video-slot.is-ended .video-play .icon-replay { display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .video-slot .video-play { transition: none; }
+  .video-slot .video-play:hover { transform: translate(-50%, -50%); }
+}
 .teaser-caption { margin-top: 1.25rem; font-size: 1.1rem !important; color: var(--text-secondary) !important; }
 .video-caption { margin-top: 1rem; color: var(--text-secondary); }
 

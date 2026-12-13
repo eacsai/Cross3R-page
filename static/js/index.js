@@ -44,8 +44,47 @@
     onScroll();
   }
 
+  // A click-to-play video (data-click-to-play: the narrated intro video) never starts on its own.
+  // The large play button in its slot starts it with sound and hides while it plays (the slot gets
+  // is-playing, whichever control started it). It comes back on pause and at the end, where it
+  // turns into a replay button (is-ended), also when a player reports the end without pausing.
+  // A refused play() leaves the button up.
+  var PLAY_LABEL = 'Play the video with sound';
+  var REPLAY_LABEL = 'Replay the video with sound';
+
+  function setupClickToPlay(v, slot) {
+    var button = slot ? slot.querySelector('.video-play') : null;
+    if (!button) return;
+    function update() {
+      var ended = v.ended;
+      var playing = !v.paused && !ended;
+      slot.classList.toggle('is-playing', playing);
+      slot.classList.toggle('is-ended', ended);
+      button.setAttribute('aria-label', ended ? REPLAY_LABEL : PLAY_LABEL);
+    }
+    button.addEventListener('click', function () {
+      var hadFocus = document.activeElement === button;
+      v.muted = false;
+      // Rewind through currentTime: it leaves the ended state at once, where play() alone
+      // rewinds only when its own seek completes, so update() below already sees the restart.
+      if (v.ended) v.currentTime = 0;
+      var p = v.play();
+      if (p && p.catch) p.catch(update);
+      update();
+      // The button hides while the video plays; keyboard users keep their place on the player.
+      if (hadFocus && !v.paused && v.focus) v.focus();
+    });
+    v.addEventListener('play', update);
+    v.addEventListener('pause', update);
+    v.addEventListener('ended', update);
+    v.addEventListener('seeked', update);
+    slot.classList.add('has-play-button');
+    update();
+  }
+
   // A video slot shows a short note instead of a broken player when its file is missing;
-  // videos without autoplay play while they are on screen.
+  // other videos without autoplay play (muted) while they are on screen. A click-to-play video
+  // is never observed, so scrolling never starts it with sound.
   function setupVideos() {
     var videos = document.querySelectorAll('video[data-slot]');
     var observer = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
@@ -66,7 +105,8 @@
       var sources = v.querySelectorAll('source');
       if (sources.length) sources[sources.length - 1].addEventListener('error', missing);
       if (v.networkState === 3 /* NETWORK_NO_SOURCE */) missing();
-      if (observer && !v.autoplay) observer.observe(v);
+      if (v.hasAttribute('data-click-to-play')) setupClickToPlay(v, slot);
+      else if (observer && !v.autoplay) observer.observe(v);
     });
   }
 
