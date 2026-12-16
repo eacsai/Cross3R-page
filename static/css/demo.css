@@ -28,7 +28,7 @@
 .video-slot.is-missing video { visibility: hidden; }
 .video-slot.is-missing .video-missing { display: flex; }
 
-/* Click-to-play video (the narrated intro video): a large round play button in the middle of the
+/* Click-to-play video (the intro video): a large round play button in the middle of the
    picture, shown once index.js has wired it (has-play-button). It hides while the video plays,
    shows a replay arrow at the end (is-ended), and leaves the native control bar free. */
 .video-slot .video-play {

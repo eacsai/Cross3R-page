@@ -44,7 +44,7 @@
     onScroll();
   }
 
-  // A click-to-play video (data-click-to-play: the narrated intro video) never starts on its own.
+  // A click-to-play video (data-click-to-play: the intro video) never starts on its own.
   // The large play button in its slot starts it with sound and hides while it plays (the slot gets
   // is-playing, whichever control started it). It comes back on pause and at the end, where it
   // turns into a replay button (is-ended), also when a player reports the end without pausing.
